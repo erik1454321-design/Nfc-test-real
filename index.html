@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fallakte</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #2b2b2b, #0f0f0f);
+    font-family: "Georgia", serif;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.box {
+    background: #1b1b1b;
+    border: 2px solid #444;
+    border-radius: 15px;
+    padding: 35px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
+
+h2 {
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    font-size: 16px;
+    background: #111;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    margin-top: 18px;
+    padding: 12px 28px;
+    font-size: 16px;
+    background: #3a3a3a;
+    color: #e0e0e0;
+    border: 1px solid #666;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #555;
+    transform: scale(1.05);
+}
+
+#error {
+    color: #ff6b6b;
+    margin-top: 15px;
+    display: none;
+}
+
+#message {
+    display: none;
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 1.6;
+    animation: reveal 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes reveal {
+    from { opacity: 0; letter-spacing: 5px; }
+    to { opacity: 1; letter-spacing: 1px; }
+}
+
+/* Lupe Animation */
+.magnifier {
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: scan 3s infinite ease-in-out;
+}
+
+@keyframes scan {
+    0% { transform: translateX(-20px) rotate(-10deg); }
+    50% { transform: translateX(20px) rotate(10deg); }
+    100% { transform: translateX(-20px) rotate(-10deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="magnifier">🧐</div>
+    <h2>Fallakte: 221B</h2>
+    <div class="subtitle">Nur für wahre Meisterdetektive</div>
+
+    <input type="password" id="password" placeholder="Passwort eingeben">
+    <br>
+    <button onclick="checkPassword()">Fall prüfen</button>
+
+    <div id="error">❌ Der Fall bleibt ungelöst…</div>
+
+    <div id="message">
+        uhhhhhh supi mein schatzi,<br><br>
+        sherlock elli hat den fall gelöst, tihihihi,<br><br>
+        ich liebe dich<br>
+        <b>SOOOOOOOOOOOOOHOOOOOOO SEEEEHHHHHRRRR</b><br><br>
+        mein schatzi ❤️
+    </div>
+</div>
+
+<script>
+const correctPassword = "iwkpalo1445c";
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    const message = document.getElementById("message");
+    const error = document.getElementById("error");
+
+    if (input === correctPassword) {
+        message.style.display = "block";
+        error.style.display = "none";
+    } else {
+        error.style.display = "block";
+        message.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
