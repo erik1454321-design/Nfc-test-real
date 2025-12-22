@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für mein Schatzi ❤️</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: 
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('paar.jpg') center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+.heart {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    background: rgba(255, 192, 203, 0.92);
+    transform: rotate(-45deg);
+    margin: auto;
+    animation: fadeIn 2s ease;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 300px;
+    background: rgba(255, 192, 203, 0.92);
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -160px;
+    left: 0;
+}
+
+.heart::after {
+    left: 160px;
+    top: 0;
+}
+
+.text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    color: #5a1a2f;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9) rotate(-45deg); }
+    to { opacity: 1; transform: scale(1) rotate(-45deg); }
+}
+
+/* Mobile Feinschliff */ 
+@media (max-width: 400px) {
+    .heart {
+        width: 280px;
+        height: 260px;
+    }
+    .heart::before,
+    .heart::after {
+        width: 280px;
+        height: 260px;
+    }
+    .heart::before {
+        top: -140px;
+    }
+    .heart::after {
+        left: 140px;
+    }
+    .text {
+        width: 230px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart">
+        <div class="text" id="typingText"></div>
+    </div>
+</div>
+
+<script>
+const text = `Hallöchen mein Schatzi, dass ist dein persönlicher, richtig richtig cooler Fotokalender für das Jahr 2026. 
+
+Ich hoffe er gefällt dir, ich habe mir aufjedenfall Mühe gegeben…. Hihihihi 
+
+Ich habe dich gaaaaaaaanzzzzz dolle lieb mein Engelchen und ich bin sooooo unendlich dankbar dich zu haben hihihihihihi`;
+
+let index = 0;
+const speed = 40;
+
+function typeWriter() {
+    if (index < text.length) {
+        document.getElementById("typingText").innerHTML += 
+            text.charAt(index) === "\n" ? "<br><br>" : text.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>
